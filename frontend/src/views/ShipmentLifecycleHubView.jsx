@@ -964,14 +964,14 @@ export default function ShipmentLifecycleHubView({ jobs = [], initialSection = '
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="text-base sm:text-lg font-black tracking-tight text-white flex items-center gap-2">
-                    <span>Panvaya Marine Telemetry &amp; Shipped On Board (SOB) Intelligence</span>
+                    <span>SPJ Marine Telemetry &amp; Shipped On Board (SOB) Intelligence</span>
                     <Sparkles className="w-4 h-4 text-amber-300 animate-spin" style={{ animationDuration: '6s' }} />
                   </h2>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
                     LIVE DCSA / AIS TELEMETRY
                   </span>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                    api.panvaya.com CONNECTED
+                    AIS TELEMETRY CONNECTED
                   </span>
                 </div>
                 <p className="text-xs text-slate-300">
@@ -995,14 +995,14 @@ export default function ShipmentLifecycleHubView({ jobs = [], initialSection = '
                 type="button"
                 onClick={() => {
                   setLastSyncTime(new Date().toLocaleTimeString());
-                  setNotice("⚓ Panvaya AIS carrier schedules & SOB dates re-synchronized!");
+                  setNotice("⚓ Carrier AIS schedules & SOB dates re-synchronized!");
                   setTimeout(() => setNotice(""), 3000);
                   loadLiveData();
                 }}
                 className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs transition-all flex items-center gap-1.5 shadow-md cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5 text-white" />
-                <span>Sync Panvaya Live</span>
+                <span>Sync Live Schedules</span>
               </button>
             </div>
           </div>
@@ -1013,7 +1013,7 @@ export default function ShipmentLifecycleHubView({ jobs = [], initialSection = '
               <div className="flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>
-                  <strong>Panvaya Live Variance Alert:</strong> Active carrier telemetry updated! Detected live changes in vessel departure &amp; SOB date across monitored vessels. <strong>Pehle wali date cut (strikethrough)</strong> ho kar <strong>new sailing date live blink</strong> kar rahi hai.
+                  <strong>Live Schedule Variance Alert:</strong> Active carrier telemetry updated! Detected live changes in vessel departure &amp; SOB date across monitored vessels. <strong>Pehle wali date cut (strikethrough)</strong> ho kar <strong>new sailing date live blink</strong> kar rahi hai.
                 </span>
               </div>
               <span className="px-2 py-0.5 rounded bg-amber-200 text-amber-900 font-mono text-[10px] font-black uppercase shrink-0">

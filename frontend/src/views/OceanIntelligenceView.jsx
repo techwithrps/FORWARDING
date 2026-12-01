@@ -764,7 +764,7 @@ function matchesCarrier(sailing, scac) {
           <button
             onClick={() => setApiKeyModal(true)}
             className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200 cursor-pointer transition-all shrink-0"
-            title="Configure Panvaya API Key"
+            title="Configure Ocean API Key"
           >
             <Zap className="w-3.5 h-3.5 text-cyan-600" />
             <span>Key</span>
@@ -957,7 +957,7 @@ function matchesCarrier(sailing, scac) {
                     type="button"
                     onClick={() => handleSearchSchedules(true)}
                     disabled={isSearchingSchedules}
-                    title="Live API query to Panvaya"
+                    title="Refresh live schedule query"
                     className="p-1 hover:bg-slate-800 text-slate-400 hover:text-white rounded-lg transition-all cursor-pointer"
                   >
                     <RotateCw className={`w-3.5 h-3.5 ${isSearchingSchedules ? "animate-spin" : ""}`} />

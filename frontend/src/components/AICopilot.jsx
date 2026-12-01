@@ -143,7 +143,7 @@ export default function AICopilot({
       }
 
       return {
-        title: '🧾 Panvaya NIC E-Invoice & IRN Generated!',
+        title: '🧾 SPJ NIC E-Invoice & IRN Generated!',
         text: 'Maine **Sales Tax Invoice** page open karke live **IRN & QR Code generate** kar diya hai!\n\n• **Status:** Active IRN Generated\n• **Standard GST:** 18% THC & IHC\n• **BOF:** 0% Under Export LUT (Rule 96A)\n• **Print:** Screen par print aur PDF download ready hai.',
         action: { type: 'INVOICE_GENERATED' },
         quickChips: ['Status Cockpit kholo', 'Naya Container Book karo', 'Clear Form']

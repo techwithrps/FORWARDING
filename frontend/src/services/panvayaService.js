@@ -344,7 +344,7 @@ export async function searchSailingSchedules({ origin, destination, date, carrie
     sailings: [],
     origin: origUpper,
     destination: destUpper,
-    error: "No active sailings found for this route on Panvaya network."
+    error: "No active sailings found for this route."
   };
 }
 

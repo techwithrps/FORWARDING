@@ -56,7 +56,7 @@ const INITIAL_VESSEL_GROUPS = [
     revisedCutoff: "2026-11-11 20:00",
     isCutoffChanged: true,
     status: "DELAYED",
-    lastUpdatedBy: "Panvaya AIS / Carrier Notice",
+    lastUpdatedBy: "AIS / Carrier Notice",
     lastUpdatedAt: "2026-11-02 14:15",
     updateReason: "Berth congestion & carrier schedule push at Colombo feeder transit",
     panvayaAisStatus: "AIS Position: En Route to INNSA · Speed 14.2 kn · ETA 12 Nov 22:00",
@@ -76,7 +76,7 @@ const INITIAL_VESSEL_GROUPS = [
         eta: "2026-12-05",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 14:15", user: "Panvaya Telemetry", oldEtd: "2026-11-08", newEtd: "2026-11-13", note: "Final ETD pushed by carrier CMA CGM notice" },
+          { date: "2026-11-02 14:15", user: "AIS Telemetry", oldEtd: "2026-11-08", newEtd: "2026-11-13", note: "Final ETD pushed by carrier CMA CGM notice" },
           { date: "2026-10-30 11:20", user: "Saurabh Chauhan", oldEtd: "2026-11-05", newEtd: "2026-11-08", note: "Planned vessel nominated" }
         ]
       },
@@ -95,7 +95,7 @@ const INITIAL_VESSEL_GROUPS = [
         eta: "2026-12-05",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 14:15", user: "Panvaya Telemetry", oldEtd: "2026-11-08", newEtd: "2026-11-13", note: "Final ETD updated" }
+          { date: "2026-11-02 14:15", user: "AIS Telemetry", oldEtd: "2026-11-08", newEtd: "2026-11-13", note: "Final ETD updated" }
         ]
       },
       {
@@ -113,7 +113,7 @@ const INITIAL_VESSEL_GROUPS = [
         eta: "2026-12-05",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 14:15", user: "Panvaya Telemetry", oldEtd: "2026-11-08", newEtd: "2026-11-13", note: "Final ETD updated" }
+          { date: "2026-11-02 14:15", user: "AIS Telemetry", oldEtd: "2026-11-08", newEtd: "2026-11-13", note: "Final ETD updated" }
         ]
       }
     ]
@@ -140,7 +140,7 @@ const INITIAL_VESSEL_GROUPS = [
     revisedCutoff: "2026-11-04 18:00",
     isCutoffChanged: true,
     status: "DELAYED",
-    lastUpdatedBy: "Panvaya Telemetry",
+    lastUpdatedBy: "AIS Telemetry",
     lastUpdatedAt: "2026-11-02 12:40",
     updateReason: "Berth maintenance delay at BMCT Terminal & destination port congestion",
     panvayaAisStatus: "AIS Position: Anchored at Nhava Sheva Outer Anchorage",
@@ -160,7 +160,7 @@ const INITIAL_VESSEL_GROUPS = [
         eta: "2026-11-18",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 12:40", user: "Panvaya Telemetry", oldEtd: "2026-10-31", newEtd: "2026-11-06", note: "Vessel delayed by 6 days at BMCT" },
+          { date: "2026-11-02 12:40", user: "AIS Telemetry", oldEtd: "2026-10-31", newEtd: "2026-11-06", note: "Vessel delayed by 6 days at BMCT" },
           { date: "2026-10-27 15:10", user: "Arjun Negi", oldEtd: "2026-10-29", newEtd: "2026-10-31", note: "Original schedule" }
         ]
       },
@@ -179,7 +179,7 @@ const INITIAL_VESSEL_GROUPS = [
         eta: "2026-11-18",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 12:40", user: "Panvaya Telemetry", oldEtd: "2026-10-31", newEtd: "2026-11-06", note: "Vessel delayed by 6 days" }
+          { date: "2026-11-02 12:40", user: "AIS Telemetry", oldEtd: "2026-10-31", newEtd: "2026-11-06", note: "Vessel delayed by 6 days" }
         ]
       }
     ]
@@ -205,7 +205,7 @@ const INITIAL_VESSEL_GROUPS = [
     revisedCutoff: "2026-11-01 22:00",
     isCutoffChanged: false,
     status: "ON_SCHEDULE",
-    lastUpdatedBy: "Panvaya AIS",
+    lastUpdatedBy: "AIS Telemetry",
     lastUpdatedAt: "2026-11-02 10:15",
     updateReason: "Berthing on time at GTIL. Gate cut-off closed.",
     panvayaAisStatus: "AIS Position: Alongside Berthing GTIL · Ready for departure",
@@ -225,7 +225,7 @@ const INITIAL_VESSEL_GROUPS = [
         eta: "2026-11-15",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 10:15", user: "Panvaya AIS", oldEtd: "2026-11-03", newEtd: "2026-11-03", note: "On schedule confirmation" }
+          { date: "2026-11-02 10:15", user: "AIS Telemetry", oldEtd: "2026-11-03", newEtd: "2026-11-03", note: "On schedule confirmation" }
         ]
       },
       {
@@ -243,7 +243,7 @@ const INITIAL_VESSEL_GROUPS = [
         eta: "2026-11-15",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 10:15", user: "Panvaya AIS", oldEtd: "2026-11-03", newEtd: "2026-11-03", note: "On schedule confirmation" }
+          { date: "2026-11-02 10:15", user: "AIS Telemetry", oldEtd: "2026-11-03", newEtd: "2026-11-03", note: "On schedule confirmation" }
         ]
       }
     ]
@@ -269,7 +269,7 @@ const INITIAL_VESSEL_GROUPS = [
     revisedCutoff: "2026-11-04 18:00",
     isCutoffChanged: false,
     status: "ON_SCHEDULE",
-    lastUpdatedBy: "Panvaya AIS",
+    lastUpdatedBy: "AIS Telemetry",
     lastUpdatedAt: "2026-11-02 14:30",
     updateReason: "Planned vessel confirmed. Cut-off tomorrow 18:00.",
     panvayaAisStatus: "AIS Position: Approaching Mumbai Pilot Station · Speed 11.8 kn",
@@ -289,7 +289,7 @@ const INITIAL_VESSEL_GROUPS = [
         eta: "2026-12-04",
         transhipment: "TEMA-GHANA",
         dateChangeHistory: [
-          { date: "2026-11-02 14:30", user: "Panvaya AIS", oldEtd: "2026-11-04", newEtd: "2026-11-04", note: "Planned vessel assigned on Page 26" }
+          { date: "2026-11-02 14:30", user: "AIS Telemetry", oldEtd: "2026-11-04", newEtd: "2026-11-04", note: "Planned vessel assigned on Page 26" }
         ]
       }
     ]
@@ -340,7 +340,7 @@ export default function VesselBookingPlanningView() {
 
       setSyncNotice({
         type: 'warning',
-        text: 'Panvaya Live Variance Alert: Active carrier telemetry updated! Detected live changes in VOYAGE, POL Terminal, POD, ETD (+5d), ETA (+7d), and CUT-OFF across monitored vessels at Nhava Sheva (INNSA).'
+        text: 'Live Schedule Variance Alert: Active carrier telemetry updated! Detected live changes in VOYAGE, POL Terminal, POD, ETD (+5d), ETA (+7d), and CUT-OFF across monitored vessels at Nhava Sheva (INNSA).'
       });
 
       if (!silent) {
@@ -380,7 +380,7 @@ export default function VesselBookingPlanningView() {
                 revisedCutoff: "2026-11-05 20:00",
                 isCutoffChanged: true,
                 status: "DELAYED",
-                updateReason: "Panvaya Live: Carrier Evergreen pushed voyage and revised berth from GTIL to BMCT"
+                updateReason: "Live Update: Carrier Evergreen pushed voyage and revised berth from GTIL to BMCT"
               };
             }
             return vg;
@@ -607,7 +607,7 @@ export default function VesselBookingPlanningView() {
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-base font-black tracking-wide text-white flex items-center gap-1.5">
-                <span>Panvaya Ocean Intelligence Live</span>
+                <span>SPJ Ocean Radar Live</span>
                 <Sparkles className="w-4 h-4 text-amber-300" />
               </h2>
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
@@ -655,7 +655,7 @@ export default function VesselBookingPlanningView() {
             className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-md transition cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
-            <span>{isSyncing ? 'Checking AIS...' : 'Sync Panvaya Live'}</span>
+            <span>{isSyncing ? 'Checking AIS...' : 'Sync Live Schedules'}</span>
           </button>
         </div>
       </div>
@@ -938,7 +938,7 @@ export default function VesselBookingPlanningView() {
                           setSelectedDetailCont({ container: vg.containers[0] || {}, vessel: vg });
                         }}
                         className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs transition cursor-pointer shrink-0"
-                        title="View complete schedule, routing & Panvaya live telemetry"
+                        title="View complete schedule, routing & SPJ live telemetry"
                       >
                         <Eye className="w-3.5 h-3.5 text-blue-100" />
                         <span>All Details &rarr;</span>
@@ -950,7 +950,7 @@ export default function VesselBookingPlanningView() {
                     </div>
                   </div>
 
-                  {/* Operational Audit Note & Panvaya AIS Alert */}
+                  {/* Operational Audit Note & AIS Telemetry Alert */}
                   {isDelayed && (
                     <div className="mt-4 p-3 bg-rose-50 border border-rose-200/80 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2 text-rose-800 font-semibold">
@@ -998,7 +998,7 @@ export default function VesselBookingPlanningView() {
                             key={c.contNo}
                             onClick={() => setSelectedDetailCont({ container: c, vessel: vg })}
                             className="hover:bg-blue-50/70 transition-colors cursor-pointer group"
-                            title="Click to view full vessel, routing, cut-off, and Panvaya live telemetry details"
+                            title="Click to view full vessel, routing, cut-off, and SPJ live telemetry details"
                           >
                             <td className="p-3 pl-6 font-mono font-extrabold text-[#2b1f55]">
                               <span>{c.contNo}</span>
@@ -1382,7 +1382,7 @@ export default function VesselBookingPlanningView() {
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
                   <span className="font-bold text-xs uppercase tracking-wider text-indigo-200">
-                    Panvaya Ocean Intelligence Live AIS Telemetry
+                    SPJ Ocean Radar Live AIS Telemetry
                   </span>
                 </div>
                 <span className="text-[10px] font-mono text-indigo-300">
@@ -1405,7 +1405,7 @@ export default function VesselBookingPlanningView() {
                 </div>
                 <div>
                   <span className="text-[10px] text-indigo-300 uppercase block font-semibold">AIS Tracking Engine</span>
-                  <span className="font-mono font-bold text-white">Panvaya AIS Verified ✓</span>
+                  <span className="font-mono font-bold text-white">AIS Telemetry Verified ✓</span>
                 </div>
               </div>
             </div>
@@ -1443,7 +1443,7 @@ export default function VesselBookingPlanningView() {
                 className="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
-                <span>Force Panvaya Sync</span>
+                <span>Force Live Sync</span>
               </button>
 
               <div className="flex items-center gap-2">

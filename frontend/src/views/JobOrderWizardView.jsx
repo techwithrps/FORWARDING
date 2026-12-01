@@ -458,7 +458,24 @@ export default function JobOrderWizardView({
     return 'bg-white border border-slate-200 text-slate-800 focus:bg-white focus:border-blue-500 focus:ring-1 focus:ring-blue-100 outline-none transition-all duration-150';
   };
 
-  const allSailings = defaultSchedulesData?.sailings || [];
+  const [liveSailings, setLiveSailings] = useState(defaultSchedulesData?.sailings || []);
+
+  useEffect(() => {
+    const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
+    const apiBase = (pathname.toLowerCase().includes('/forwarder2.o') || pathname.toLowerCase().includes('/forwarder2.0'))
+      ? `/${pathname.split('/')[1]}/api/v1`
+      : '/api/v1';
+    fetch(`${apiBase}/operations/vessel-schedules`)
+      .then(r => r.ok ? r.json() : null)
+      .then(res => {
+        if (res && Array.isArray(res.sailings) && res.sailings.length > 0) {
+          setLiveSailings(res.sailings);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const allSailings = liveSailings;
 
   // Match POL & POD helpers
   const cleanPolCode = (form.pol || 'INNSA1').slice(0, 5).toUpperCase();
