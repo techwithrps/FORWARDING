@@ -64,9 +64,7 @@ export default function TaxDocumentPdfView({
   const isCreditDebit = docType === 'CREDIT NOTE' || docType === 'DEBIT NOTE';
 
   const rawCompName = company?.company_name || company?.name;
-  const cleanCompName = (rawCompName && !rawCompName.toUpperCase().includes('SPJ'))
-    ? rawCompName
-    : 'ELOGISOL TECHNOLOGIES PVT. LTD.';
+  const cleanCompName = rawCompName || 'SPJ CARGO PVT. LTD.';
 
   // Sample or live container movements
   const contList = containers.length > 0 ? containers : [
@@ -91,7 +89,7 @@ export default function TaxDocumentPdfView({
       <div className="no-print flex items-center justify-between pb-2 mb-2 border-b border-slate-300">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded bg-slate-900 text-white font-mono font-bold text-xs uppercase tracking-wide">
-            Elogisol &bull; {docType}
+            SPJ-2 Standard &bull; {docType}
           </span>
           <span className="text-xs font-mono font-bold text-slate-700">{docNumber}</span>
         </div>
@@ -149,7 +147,7 @@ export default function TaxDocumentPdfView({
                 <span>GSTIN: {company?.gstin || '07AAFPB3130K1Z5'}</span>
                 <span>PAN: {company?.pan || 'AAFPB3130K'}</span>
                 <span>Tel: +91 - 11-41062143-2147</span>
-                <span>Email: accounts@elogisol.com</span>
+                <span>Email: accounts@spjlogistics.com</span>
               </div>
             </div>
           </div>

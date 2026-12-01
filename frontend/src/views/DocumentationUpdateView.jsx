@@ -50,12 +50,12 @@ export default function DocumentationUpdateView({ jobs = [], onUpdateJob }) {
               <div className="flex items-center gap-3">
                 <img
                   src={spjLogo}
-                  alt="Elogisol Technologies"
-                  className="h-12 w-auto object-contain select-none"
+                  alt="SPJ Group of Companies"
+                  className="h-12 w-auto object-contain select-none mix-blend-multiply"
                 />
                 <div>
                   <h1 className="text-lg font-black tracking-tight text-slate-900 uppercase">
-                    ELOGISOL TECHNOLOGIES
+                    SPJ GROUP OF COMPANIES
                   </h1>
                   <p className="text-[10px] text-slate-600 font-medium leading-tight">
                     Multi-Modal Logistics Operating System &bull; Licensed Customs Broker (CHA) &bull; DTO / MTO Fleet

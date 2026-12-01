@@ -114,7 +114,7 @@ router.post('/invoices/:id/dispatch-demo', async (req, res) => {
       status: 'DEMO_DELIVERED',
       simulatedGatewayId: channel === 'WHATSAPP' 
         ? `wamid.HBgL${Date.now()}==` 
-        : `msg_${Date.now()}@relay.elogisol.internal`
+        : `msg_${Date.now()}@relay.spjlogistics.internal`
     };
 
     // Update raw_data on invoice if exists

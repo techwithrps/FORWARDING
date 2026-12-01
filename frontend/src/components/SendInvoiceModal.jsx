@@ -130,17 +130,17 @@ export default function SendInvoiceModal({
     setContactPerson(person);
     setRecipientPhone(phone);
     setRecipientEmail(email);
-    setEmailSubject(`Tax Invoice #${invDetails.invNo} - Elogisol Technologies (₹${invDetails.grandTotal.toLocaleString('en-IN')})`);
+    setEmailSubject(`Tax Invoice #${invDetails.invNo} - SPJ Cargo Pvt. Ltd. (₹${invDetails.grandTotal.toLocaleString('en-IN')})`);
   }, [invDetails, invoice, partiesList, isOpen]);
 
   if (!isOpen || !invDetails) return null;
 
   // Formatted WhatsApp Message Text
-  const whatsappMessage = `*TAX INVOICE - ELOGISOL TECHNOLOGIES*
+  const whatsappMessage = `*TAX INVOICE - SPJ GROUP OF COMPANIES*
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Dear *${contactPerson || invDetails.customerName}*,
 
-Greetings from *Elogisol Technologies*!
+Greetings from *SPJ Cargo Pvt. Ltd.*!
 Please find below the summary of your Tax Invoice:
 
 📄 *Invoice No:* ${invDetails.invNo}
@@ -155,13 +155,13 @@ Official digitally signed PDF Tax Invoice with NIC QR-Code is attached.
 
 For payment confirmation or queries, please reply directly to this message.
 
-*Elogisol Technologies Billing & Accounts Dept*
-Web: https://elogisol.com`;
+*SPJ Cargo Pvt. Ltd. Billing & Accounts Dept*
+Web: https://www.spjlogistics.com`;
 
   // Formatted Email Body Text
   const emailBodyText = `Dear ${contactPerson || invDetails.customerName},
 
-Greetings from Elogisol Technologies!
+Greetings from SPJ Cargo Pvt. Ltd.!
 
 Thank you for partnering with us for your freight and logistics requirements. Please find attached the official digitally signed Tax Invoice for your shipment.
 
@@ -182,7 +182,7 @@ Grand Total    : INR ${invDetails.grandTotal.toLocaleString('en-IN', { minimumFr
 PAYMENT INSTRUCTIONS:
 Please remit payment as per agreed terms into our official bank account:
 Bank Name      : HDFC Bank Ltd
-Account Name   : ELOGISOL TECHNOLOGIES PVT LTD
+Account Name   : SPJ CARGO PVT LTD
 Account Number : 50200084920192
 IFSC Code      : HDFC0000128
 Branch         : Dadri Logistics Park Hub
@@ -191,8 +191,8 @@ The certified PDF tax invoice with NIC IRN and QR validation is attached to this
 
 Warm regards,
 Billing & Commercial Accounts
-Elogisol Technologies
-Helpline: +91 120 4892000 | billing@elogisol.com`;
+SPJ Group of Companies
+Helpline: +91 120 4892000 | billing@spjlogistics.com`;
 
   // Copy to clipboard helper
   const handleCopy = (text, type) => {
@@ -213,7 +213,7 @@ Helpline: +91 120 4892000 | billing@elogisol.com`;
 
   // Open default desktop/web mailer (mailto:)
   const handleOpenMailto = () => {
-    const mailtoUrl = `mailto:${recipientEmail}?cc=billing@elogisol.com&subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBodyText)}`;
+    const mailtoUrl = `mailto:${recipientEmail}?cc=billing@spjlogistics.com&subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBodyText)}`;
     window.location.href = mailtoUrl;
   };
 
@@ -252,7 +252,7 @@ Helpline: +91 120 4892000 | billing@elogisol.com`;
 
         const gatewayId = serverRes?.data?.simulatedGatewayId || (activeChannel === 'WHATSAPP' 
           ? `wamid.HBgL${Date.now()}==` 
-          : `msg_${Date.now()}@relay.elogisol.internal`);
+          : `msg_${Date.now()}@relay.spjlogistics.internal`);
 
         setDispatchStep(4);
         setDispatchResult({
@@ -470,7 +470,7 @@ Helpline: +91 120 4892000 | billing@elogisol.com`;
                   </p>
 
                   <p className="text-slate-600 text-[11.5px] leading-relaxed">
-                    Greetings from <strong>Elogisol Technologies</strong>! Please find below your Tax Invoice summary:
+                    Greetings from <strong>SPJ Cargo Pvt. Ltd.</strong>! Please find below your Tax Invoice summary:
                   </p>
 
                   <div className="bg-slate-50 rounded-lg p-2.5 border border-slate-200/90 font-mono text-[11px] space-y-1">
@@ -555,7 +555,7 @@ Helpline: +91 120 4892000 | billing@elogisol.com`;
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="w-16 text-slate-400 font-bold uppercase text-[10px]">CC:</span>
-                    <span className="text-slate-600">billing@elogisol.com, accounts@elogisol.com</span>
+                    <span className="text-slate-600">billing@spjlogistics.com, accounts@spjlogistics.com</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="w-16 text-slate-400 font-bold uppercase text-[10px]">Subject:</span>
@@ -580,7 +580,7 @@ Helpline: +91 120 4892000 | billing@elogisol.com`;
                   <p>Dear <strong>{contactPerson || invDetails.customerName}</strong>,</p>
                   
                   <p className="text-slate-600">
-                    Thank you for choosing <strong>Elogisol Technologies</strong> as your multimodal logistics partner. Please find attached the official Tax Invoice for your recent shipment:
+                    Thank you for choosing <strong>SPJ Cargo Pvt. Ltd.</strong> as your multimodal logistics partner. Please find attached the official Tax Invoice for your recent shipment:
                   </p>
 
                   <div className="bg-slate-50 rounded-lg p-3 border border-slate-200 grid grid-cols-2 gap-2 text-[11px] font-mono">
@@ -609,7 +609,7 @@ Helpline: +91 120 4892000 | billing@elogisol.com`;
                   <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-600">
                     Best Regards,<br />
                     <strong>Billing &amp; Commercial Operations</strong><br />
-                    Elogisol Technologies Pvt Ltd
+                    SPJ Cargo Pvt. Ltd.
                   </div>
                 </div>
               </div>
@@ -635,7 +635,7 @@ Helpline: +91 120 4892000 | billing@elogisol.com`;
               <p className="text-[11px] text-blue-700 font-medium">
                 {dispatchStep === 1 && `Resolving recipient route (${activeChannel === 'WHATSAPP' ? '+91 ' + recipientPhone : recipientEmail})...`}
                 {dispatchStep === 2 && `Validating customer KYC & generating signed PDF attachment (${invDetails.invNo}.pdf)...`}
-                {dispatchStep === 3 && `Transmitting encrypted payload to ${activeChannel === 'WHATSAPP' ? 'WhatsApp Business Cloud Gateway' : 'Elogisol Mail Relay'}...`}
+                {dispatchStep === 3 && `Transmitting encrypted payload to ${activeChannel === 'WHATSAPP' ? 'WhatsApp Business Cloud Gateway' : 'SPJ Mail Relay'}...`}
                 {dispatchStep === 4 && `✓ Handshake verified & delivery status confirmed!`}
               </p>
             </div>

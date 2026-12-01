@@ -559,7 +559,7 @@ export default function AICopilot({
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h3 className="text-xs font-bold text-white tracking-wide">elogisol AI Copilot</h3>
+                  <h3 className="text-xs font-bold text-white tracking-wide">SPJ AI Copilot</h3>
                   <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-400 text-[9px] font-mono font-bold border border-emerald-500/30">
                     End-to-End Engine &bull; Active
                   </span>

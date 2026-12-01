@@ -15,7 +15,7 @@ export default function LoginView({
   setUserRole,
   onLoginSuccess
 }) {
-  const [username, setUsername] = useState('admin@elogisol.com');
+  const [username, setUsername] = useState('admin@spjlogistics.com');
   const [password, setPassword] = useState('••••••••••••');
   const [roleSelect, setRoleSelect] = useState(userRole);
   const [isLoggedIn, setIsLoggedIn] = useState(true);

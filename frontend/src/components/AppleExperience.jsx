@@ -425,7 +425,7 @@ export function AppleHelloPageTransition({ activeView }) {
         <div className="relative z-10 pt-1">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/[0.05] border border-slate-300/60 text-[10.5px] font-mono font-extrabold text-slate-700 tracking-wide uppercase shadow-2xs">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
-            Version 2.O &bull; Elogisol Technologies
+            Version 2.O &bull; SPJ Group of Companies
           </span>
         </div>
       </div>
@@ -470,12 +470,12 @@ export function AppleWelcomeModal({ isOpen, onClose }) {
           <X className="w-4 h-4" />
         </button>
 
-        {/* Official Company Logo */}
+        {/* Official SPJ Group of Companies Logo (Seamless & Clean) */}
         <div className="flex justify-center items-center pt-2 pb-1 relative z-10">
           <img
             src={spjLogo}
-            alt="ELOGISOL TECHNOLOGIES"
-            className="h-12 sm:h-14 w-auto max-w-[320px] object-contain select-none"
+            alt="SPJ Group of Companies"
+            className="h-14 sm:h-16 w-auto max-w-[320px] object-contain select-none mix-blend-multiply"
           />
         </div>
 
