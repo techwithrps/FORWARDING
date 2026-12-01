@@ -3,7 +3,7 @@
  * Standardized DCSA Track & Trace, Vessel AIS, Schedules, and Port Congestion
  */
 
-const PANVAYA_API_KEYS = ["pv_live_UgEqfXK1xa_fsjnSCyuOmmSKIYExhokJ", "pv_live_-Pve3LVsqFSuwHgHjSjn9Yzncz_DlWse"];
+const PANVAYA_API_KEYS = ["pv_live_aUxABoWt77jsWFvOUwn1bZXmryJqnZW8", "pv_live_9k9fHaV8LT_6KfiqGpsaSsE6U4RU8bs3"];
 const DEFAULT_PANVAYA_KEY = PANVAYA_API_KEYS[0];
 const PANVAYA_DIRECT_BASE = "https://api.panvaya.com/api/v1";
 
@@ -15,7 +15,7 @@ const portLocationCache = new Map();
 export function getPanvayaApiKey() {
   try {
     const key = localStorage.getItem("spj_panvaya_key");
-    if (!key || key !== "pv_live_UgEqfXK1xa_fsjnSCyuOmmSKIYExhokJ") {
+    if (!key || key !== "pv_live_aUxABoWt77jsWFvOUwn1bZXmryJqnZW8") {
       localStorage.setItem("spj_panvaya_key", DEFAULT_PANVAYA_KEY);
       return DEFAULT_PANVAYA_KEY;
     }
