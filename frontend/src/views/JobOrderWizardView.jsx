@@ -475,7 +475,16 @@ export default function JobOrderWizardView({
       .catch(() => {});
   }, []);
 
-  const allSailings = liveSailings;
+  const allSailings = useMemo(() => {
+    const todayIso = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD in local TZ
+    return (liveSailings || []).filter(s => {
+      const cy = s.cutOffs?.containerYard ? String(s.cutOffs.containerYard).slice(0, 10) : '';
+      const dep = s.departure ? new Date(s.departure).toLocaleDateString('en-CA') : '';
+      if (cy && cy < todayIso) return false;
+      if (dep && dep < todayIso) return false;
+      return true;
+    });
+  }, [liveSailings]);
 
   // Match POL & POD helpers
   const cleanPolCode = (form.pol || 'INNSA1').slice(0, 5).toUpperCase();
@@ -2319,7 +2328,9 @@ export default function JobOrderWizardView({
                       <div className="flex items-center justify-between md:justify-end gap-3 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-slate-100">
                         <div className="text-right text-[11px] space-y-0.5">
                           <div className="text-slate-500 text-[10px] font-bold uppercase">ETD Departure</div>
-                          <div className="text-xs font-bold font-mono text-blue-700">{sailing.departure}</div>
+                          <div className="text-xs font-bold font-mono text-blue-700">
+                            {sailing.departure ? new Date(sailing.departure).toLocaleDateString('en-CA') : '—'}
+                          </div>
                         </div>
 
                         <button

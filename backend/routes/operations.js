@@ -1474,7 +1474,7 @@ router.get('/vessel-schedules', async (req, res) => {
     const destination = (req.query.destination || '').trim().toUpperCase();
 
     const { rows } = await db.query(
-      'SELECT * FROM vessel_schedules ORDER BY etd ASC, id ASC'
+      'SELECT * FROM vessel_schedules WHERE etd >= CURRENT_DATE AND (gate_cutoff IS NULL OR gate_cutoff >= CURRENT_DATE) ORDER BY etd ASC, id ASC'
     );
 
     const CARRIER_CODES = {
