@@ -490,7 +490,7 @@ export default function OceanIntelligenceView() {
   const [customKey, setCustomKey] = useState(getPanvayaApiKey());
   const [usageInfo, setUsageInfo] = useState(null);
 
-  // Initial Load - Check cache only, NEVER auto-fire paid API on mount to conserve tokens
+  // Initial Load - Check cache or PostgreSQL vessel_schedules / bundled synced schedules
   useEffect(() => {
     loadUsageAndCarriers();
     const origCode = typeof originPort === 'object' ? originPort.code : originPort;
@@ -498,8 +498,34 @@ export default function OceanIntelligenceView() {
     const cached = getCachedSchedules(origCode, destCode, departDate);
     if (cached && cached.sailings && cached.sailings.length > 0) {
       setSchedulesResult(cached);
-    } else if (defaultSchedulesData && defaultSchedulesData.sailings && defaultSchedulesData.sailings.length > 0) {
-      setSchedulesResult({ ...defaultSchedulesData, _fromCache: true });
+    } else {
+      const filteredDefault = (defaultSchedulesData?.sailings || []).filter(s =>
+        (!origCode || (s.originLocode || '').toUpperCase().startsWith(origCode.toUpperCase())) &&
+        (!destCode || (s.destinationLocode || '').toUpperCase().startsWith(destCode.toUpperCase()))
+      );
+      if (filteredDefault.length > 0) {
+        setSchedulesResult({ ...defaultSchedulesData, origin: origCode, destination: destCode, sailings: filteredDefault, _fromCache: true });
+      }
+      // Also refresh quietly from PostgreSQL vessel_schedules
+      const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
+      const apiBase = (pathname.toLowerCase().includes('/forwarder2.o') || pathname.toLowerCase().includes('/forwarder2.0'))
+        ? `/${pathname.split('/')[1]}/api/v1`
+        : '/api/v1';
+      fetch(`${apiBase}/operations/vessel-schedules?origin=${encodeURIComponent(origCode)}&destination=${encodeURIComponent(destCode)}`)
+        .then(r => r.ok ? r.json() : null)
+        .then(pg => {
+          if (pg && Array.isArray(pg.sailings) && pg.sailings.length > 0) {
+            setSchedulesResult({
+              sailings: pg.sailings,
+              origin: origCode,
+              destination: destCode,
+              successfulCarriers: Array.from(new Set(pg.sailings.map(s => s.carrier))),
+              savedAt: new Date().toISOString(),
+              _fromCache: false
+            });
+          }
+        })
+        .catch(() => {});
     }
   }, []);
 

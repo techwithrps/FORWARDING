@@ -2,6 +2,7 @@
  * Panvaya Logistics Ocean Tracking & Maritime Intelligence Service
  * Standardized DCSA Track & Trace, Vessel AIS, Schedules, and Port Congestion
  */
+import defaultSchedulesData from "../data/panvayaDefaultSchedules.json";
 
 const PANVAYA_API_KEYS = ["pv_live_aUxABoWt77jsWFvOUwn1bZXmryJqnZW8", "pv_live_9k9fHaV8LT_6KfiqGpsaSsE6U4RU8bs3"];
 const DEFAULT_PANVAYA_KEY = PANVAYA_API_KEYS[0];
@@ -36,7 +37,7 @@ function getScheduleCacheKey(origin, destination, date) {
   const o = (origin || "").trim().toUpperCase();
   const d = (destination || "").trim().toUpperCase();
   const dt = date ? String(date).trim() : "any";
-  return `pv_sched_${o}_${d}_${dt}`;
+  return `pv_sched_v2_${o}_${d}_${dt}`;
 }
 
 export function getCachedSchedules(origin, destination, date) {
@@ -67,7 +68,7 @@ export function clearPanvayaCache() {
     const toRemove = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && (k.startsWith("pv_sched_") || k.startsWith("pv_track_"))) {
+      if (k && (k.startsWith("pv_sched_") || k.startsWith("pv_sched_v2_") || k.startsWith("pv_track_"))) {
         toRemove.push(k);
       }
     }
@@ -291,7 +292,54 @@ export async function searchSailingSchedules({ origin, destination, date, carrie
     }
   }
 
-  // Return empty list if no active sailings found (NO FAKE GENERATOR)
+  // 3. Fallback to PostgreSQL vessel_schedules on Forwarder 2.0 Backend
+  try {
+    const pathname = typeof window !== "undefined" ? window.location.pathname : "";
+    const apiBase = (pathname.toLowerCase().includes("/forwarder2.o") || pathname.toLowerCase().includes("/forwarder2.0"))
+      ? `/${pathname.split("/")[1]}/api/v1`
+      : "/api/v1";
+    const pgRes = await fetch(`${apiBase}/operations/vessel-schedules?origin=${encodeURIComponent(origUpper)}&destination=${encodeURIComponent(destUpper)}`);
+    if (pgRes.ok) {
+      const pgData = await pgRes.json();
+      if (pgData && Array.isArray(pgData.sailings) && pgData.sailings.length > 0) {
+        const output = {
+          sailings: pgData.sailings,
+          origin: origUpper,
+          destination: destUpper,
+          successfulCarriers: Array.from(new Set(pgData.sailings.map(s => s.carrier))),
+          savedAt: new Date().toISOString(),
+          _fromCache: false,
+          _source: "POSTGRESQL"
+        };
+        setCachedSchedules(origUpper, destUpper, date, output);
+        return output;
+      }
+    }
+  } catch (pgErr) {
+    console.warn("[Panvaya PG Fallback Error]:", pgErr.message);
+  }
+
+  // 4. Fallback to bundled synced schedules JSON filtered by route
+  const bundled = (defaultSchedulesData?.sailings || []).filter(s => {
+    const sOrig = (s.originLocode || "").toUpperCase();
+    const sDest = (s.destinationLocode || "").toUpperCase();
+    const origOk = !origUpper || sOrig === origUpper || sOrig.startsWith(origUpper) || origUpper.startsWith(sOrig);
+    const destOk = !destUpper || sDest === destUpper || sDest.startsWith(destUpper) || destUpper.startsWith(sDest);
+    return origOk && destOk;
+  });
+
+  if (bundled.length > 0) {
+    return {
+      sailings: bundled,
+      origin: origUpper,
+      destination: destUpper,
+      successfulCarriers: Array.from(new Set(bundled.map(s => s.carrier))),
+      savedAt: defaultSchedulesData?.syncedAt || new Date().toISOString(),
+      _fromCache: true
+    };
+  }
+
+  // Return empty list if no active sailings found
   return {
     sailings: [],
     origin: origUpper,

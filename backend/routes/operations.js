@@ -1467,5 +1467,114 @@ router.post('/discharge-status', async (req, res) => {
   }
 });
 
+// 17. LIVE VESSEL SCHEDULES FROM POSTGRESQL (Synced via Panvaya)
+router.get('/vessel-schedules', async (req, res) => {
+  try {
+    const origin = (req.query.origin || '').trim().toUpperCase();
+    const destination = (req.query.destination || '').trim().toUpperCase();
+
+    const { rows } = await db.query(
+      'SELECT * FROM vessel_schedules ORDER BY etd ASC, id ASC'
+    );
+
+    const CARRIER_CODES = {
+      'MSC': 'MSCU',
+      'MAERSK': 'MAEU',
+      'HAPAG-LLOYD': 'HLCU',
+      'HAPAG_LLOYD': 'HLCU',
+      'CMA_CGM': 'CMDU',
+      'CMA CGM': 'CMDU',
+      'ONE': 'ONEY',
+      'EVERGREEN': 'EGLV',
+      'COSCO': 'COSU'
+    };
+
+    const PORT_NAMES = {
+      'INNSA1': 'Nhava Sheva (JNPT / GTIL)',
+      'INNSA': 'Nhava Sheva (JNPT / GTIL)',
+      'INMUN1': 'Mundra Port',
+      'INMUN': 'Mundra Port',
+      'AEJEA': 'Jebel Ali',
+      'NLRTM': 'Rotterdam',
+      'USNYC': 'New York',
+      'SGSIN': 'Singapore'
+    };
+
+    const filtered = rows.filter(r => {
+      const rOrig = (r.origin_port_code || '').toUpperCase();
+      const rDest = (r.dest_port_code || '').toUpperCase();
+      const origMatch = !origin || rOrig === origin || rOrig.startsWith(origin) || origin.startsWith(rOrig);
+      const destMatch = !destination || rDest === destination || rDest.startsWith(destination) || destination.startsWith(rDest);
+      return origMatch && destMatch;
+    });
+
+    const sailings = filtered.map(r => {
+      const orig = r.origin_port_code === 'INNSA1' ? 'INNSA' : (r.origin_port_code === 'INMUN1' ? 'INMUN' : r.origin_port_code);
+      const dest = r.dest_port_code;
+      const etd = new Date(r.etd);
+      const eta = new Date(r.eta);
+      const transitDays = Math.max(1, Math.round((eta - etd) / 86400000));
+      const carrierDisplay = (r.shipping_line || 'UNKNOWN').replace(/_/g, ' ');
+      const scac = CARRIER_CODES[r.shipping_line] || CARRIER_CODES[carrierDisplay] || 'MAEU';
+      const depIso = etd.toISOString().slice(0, 10);
+      const siStr = r.si_cutoff ? new Date(r.si_cutoff).toISOString().slice(0, 16).replace('T', ' ') : depIso + ' 18:00';
+      const cyStr = r.gate_cutoff ? new Date(r.gate_cutoff).toISOString().slice(0, 16).replace('T', ' ') : depIso + ' 23:00';
+
+      return {
+        id: r.id,
+        carrier: carrierDisplay,
+        carrierCode: scac,
+        service: 'Synced Carrier Schedule (PostgreSQL)',
+        vesselName: r.vessel_name,
+        voyageNo: r.voyage_number,
+        departure: etd.toISOString(),
+        arrival: eta.toISOString(),
+        transitTime: `${transitDays}d`,
+        transitHours: transitDays * 24,
+        direct: transitDays <= 14,
+        routingType: transitDays <= 14 ? 'Direct' : 'Transhipment',
+        originName: PORT_NAMES[orig] || orig,
+        originLocode: orig,
+        destinationName: PORT_NAMES[dest] || dest,
+        destinationLocode: dest,
+        lastSyncedAt: r.last_synced_at,
+        cutOffs: {
+          containerYard: cyStr,
+          shippingInstructions: siStr,
+          vgm: cyStr
+        },
+        legs: [
+          {
+            sequence: 1,
+            mode: 'VESSEL',
+            fromName: PORT_NAMES[orig] || orig,
+            fromLocode: orig,
+            fromTerminal: 'Gateway Terminal',
+            departure: etd.toISOString(),
+            toName: PORT_NAMES[dest] || dest,
+            toLocode: dest,
+            toTerminal: 'Destination Container Terminal',
+            arrival: eta.toISOString(),
+            vesselName: r.vessel_name,
+            voyageNo: r.voyage_number,
+            serviceName: 'Synced Carrier Schedule'
+          }
+        ]
+      };
+    });
+
+    res.json({
+      success: true,
+      origin: origin || 'ALL',
+      destination: destination || 'ALL',
+      count: sailings.length,
+      sailings
+    });
+  } catch (err) {
+    console.error('Error fetching vessel schedules:', err);
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 module.exports = router;
 
