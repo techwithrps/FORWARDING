@@ -45,21 +45,21 @@ const INITIAL_VESSEL_GROUPS = [
     origPol: "NHAVA SHEVA - NSICT",
     pod: "GENOVA / VALENCIA (MED)",
     isPodChanged: false,
-    plannedEtd: "2026-11-08",
-    finalEtd: "2026-11-13",
+    plannedEtd: "2026-12-08",
+    finalEtd: "2026-12-13",
     isEtdChanged: true,
     delayDays: 5,
-    plannedEta: "2026-11-28",
-    finalEta: "2026-12-05",
+    plannedEta: "2026-12-28",
+    finalEta: "2027-01-05",
     isEtaChanged: true,
-    cutoffDate: "2026-11-06 18:00",
-    revisedCutoff: "2026-11-11 20:00",
+    cutoffDate: "2026-12-06 18:00",
+    revisedCutoff: "2026-12-11 20:00",
     isCutoffChanged: true,
     status: "DELAYED",
     lastUpdatedBy: "AIS / Carrier Notice",
-    lastUpdatedAt: "2026-11-02 14:15",
+    lastUpdatedAt: "2026-12-01 14:15",
     updateReason: "Berth congestion & carrier schedule push at Colombo feeder transit",
-    panvayaAisStatus: "AIS Position: En Route to INNSA · Speed 14.2 kn · ETA 12 Nov 22:00",
+    panvayaAisStatus: "AIS Position: En Route to INNSA · Speed 14.2 kn · ETA 12 Dec 22:00",
     containers: [
       {
         contNo: "CGMU5819508",
@@ -68,16 +68,16 @@ const INITIAL_VESSEL_GROUPS = [
         shipper: "Rathi Steel Industries Ltd",
         consignee: "Acciaierie d'Italia Spa",
         cfs: "Dadri CFS Hub",
-        trainOut: "2026-10-28",
-        portArrival: "2026-11-01",
-        reqEtd: "2026-11-08",
-        finalEtd: "2026-11-13",
+        trainOut: "2026-11-28",
+        portArrival: "2026-12-01",
+        reqEtd: "2026-12-08",
+        finalEtd: "2026-12-13",
         delayDays: 5,
-        eta: "2026-12-05",
+        eta: "2027-01-05",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 14:15", user: "AIS Telemetry", oldEtd: "2026-11-08", newEtd: "2026-11-13", note: "Final ETD pushed by carrier CMA CGM notice" },
-          { date: "2026-10-30 11:20", user: "Saurabh Chauhan", oldEtd: "2026-11-05", newEtd: "2026-11-08", note: "Planned vessel nominated" }
+          { date: "2026-12-01 14:15", user: "AIS Telemetry", oldEtd: "2026-12-08", newEtd: "2026-12-13", note: "Final ETD pushed by carrier CMA CGM notice" },
+          { date: "2026-11-29 11:20", user: "Saurabh Chauhan", oldEtd: "2026-12-05", newEtd: "2026-12-08", note: "Planned vessel nominated" }
         ]
       },
       {
@@ -87,15 +87,15 @@ const INITIAL_VESSEL_GROUPS = [
         shipper: "Jindal Global Logistics",
         consignee: "Marcegaglia Carbon Steel",
         cfs: "Dadri CFS Hub",
-        trainOut: "2026-10-29",
-        portArrival: "2026-11-02",
-        reqEtd: "2026-11-08",
-        finalEtd: "2026-11-13",
+        trainOut: "2026-11-29",
+        portArrival: "2026-12-01",
+        reqEtd: "2026-12-08",
+        finalEtd: "2026-12-13",
         delayDays: 5,
-        eta: "2026-12-05",
+        eta: "2027-01-05",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 14:15", user: "AIS Telemetry", oldEtd: "2026-11-08", newEtd: "2026-11-13", note: "Final ETD updated" }
+          { date: "2026-12-01 14:15", user: "AIS Telemetry", oldEtd: "2026-12-08", newEtd: "2026-12-13", note: "Final ETD updated" }
         ]
       },
       {
@@ -105,15 +105,15 @@ const INITIAL_VESSEL_GROUPS = [
         shipper: "Tata AutoComp Systems Ltd",
         consignee: "Stellantis N.V. Turin",
         cfs: "ACTL CFS Faridabad",
-        trainOut: "2026-10-30",
-        portArrival: "2026-11-02",
-        reqEtd: "2026-11-08",
-        finalEtd: "2026-11-13",
+        trainOut: "2026-11-30",
+        portArrival: "2026-12-01",
+        reqEtd: "2026-12-08",
+        finalEtd: "2026-12-13",
         delayDays: 5,
-        eta: "2026-12-05",
+        eta: "2027-01-05",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 14:15", user: "AIS Telemetry", oldEtd: "2026-11-08", newEtd: "2026-11-13", note: "Final ETD updated" }
+          { date: "2026-12-01 14:15", user: "AIS Telemetry", oldEtd: "2026-12-08", newEtd: "2026-12-13", note: "Final ETD updated" }
         ]
       }
     ]
@@ -129,19 +129,19 @@ const INITIAL_VESSEL_GROUPS = [
     pod: "BUSAN (KRPUS) / SHANGHAI",
     isPodChanged: true,
     origPod: "BUSAN (KRPUS)",
-    plannedEtd: "2026-10-31",
-    finalEtd: "2026-11-06",
+    plannedEtd: "2026-12-02",
+    finalEtd: "2026-12-08",
     isEtdChanged: true,
     delayDays: 6,
-    plannedEta: "2026-11-12",
-    finalEta: "2026-11-18",
+    plannedEta: "2026-12-14",
+    finalEta: "2026-12-20",
     isEtaChanged: true,
-    cutoffDate: "2026-10-29 12:00",
-    revisedCutoff: "2026-11-04 18:00",
+    cutoffDate: "2026-11-30 12:00",
+    revisedCutoff: "2026-12-06 18:00",
     isCutoffChanged: true,
     status: "DELAYED",
     lastUpdatedBy: "AIS Telemetry",
-    lastUpdatedAt: "2026-11-02 12:40",
+    lastUpdatedAt: "2026-12-01 12:40",
     updateReason: "Berth maintenance delay at BMCT Terminal & destination port congestion",
     panvayaAisStatus: "AIS Position: Anchored at Nhava Sheva Outer Anchorage",
     containers: [
@@ -152,16 +152,16 @@ const INITIAL_VESSEL_GROUPS = [
         shipper: "Orient Craft Textiles Ltd",
         consignee: "Samsung C&T Seoul",
         cfs: "Dadri CFS Hub",
-        trainOut: "2026-10-25",
-        portArrival: "2026-10-29",
-        reqEtd: "2026-10-31",
-        finalEtd: "2026-11-06",
+        trainOut: "2026-11-26",
+        portArrival: "2026-11-30",
+        reqEtd: "2026-12-02",
+        finalEtd: "2026-12-08",
         delayDays: 6,
-        eta: "2026-11-18",
+        eta: "2026-12-20",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 12:40", user: "AIS Telemetry", oldEtd: "2026-10-31", newEtd: "2026-11-06", note: "Vessel delayed by 6 days at BMCT" },
-          { date: "2026-10-27 15:10", user: "Arjun Negi", oldEtd: "2026-10-29", newEtd: "2026-10-31", note: "Original schedule" }
+          { date: "2026-12-01 12:40", user: "AIS Telemetry", oldEtd: "2026-12-02", newEtd: "2026-12-08", note: "Vessel delayed by 6 days at BMCT" },
+          { date: "2026-11-28 15:10", user: "Arjun Negi", oldEtd: "2026-11-30", newEtd: "2026-12-02", note: "Original schedule" }
         ]
       },
       {
@@ -171,15 +171,15 @@ const INITIAL_VESSEL_GROUPS = [
         shipper: "Godrej Consumer Products",
         consignee: "Lotte Global Logistics",
         cfs: "Dadri CFS Hub",
-        trainOut: "2026-10-26",
-        portArrival: "2026-10-30",
-        reqEtd: "2026-10-31",
-        finalEtd: "2026-11-06",
+        trainOut: "2026-11-27",
+        portArrival: "2026-11-30",
+        reqEtd: "2026-12-02",
+        finalEtd: "2026-12-08",
         delayDays: 6,
-        eta: "2026-11-18",
+        eta: "2026-12-20",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 12:40", user: "AIS Telemetry", oldEtd: "2026-10-31", newEtd: "2026-11-06", note: "Vessel delayed by 6 days" }
+          { date: "2026-12-01 12:40", user: "AIS Telemetry", oldEtd: "2026-12-02", newEtd: "2026-12-08", note: "Vessel delayed by 6 days" }
         ]
       }
     ]
@@ -194,20 +194,20 @@ const INITIAL_VESSEL_GROUPS = [
     isPolChanged: false,
     pod: "JEBEL ALI (AEJEA)",
     isPodChanged: false,
-    plannedEtd: "2026-11-03",
-    finalEtd: "2026-11-03",
+    plannedEtd: "2026-12-04",
+    finalEtd: "2026-12-04",
     isEtdChanged: false,
     delayDays: 0,
-    plannedEta: "2026-11-15",
-    finalEta: "2026-11-15",
+    plannedEta: "2026-12-16",
+    finalEta: "2026-12-16",
     isEtaChanged: false,
-    cutoffDate: "2026-11-01 22:00",
-    revisedCutoff: "2026-11-01 22:00",
+    cutoffDate: "2026-12-02 22:00",
+    revisedCutoff: "2026-12-02 22:00",
     isCutoffChanged: false,
     status: "ON_SCHEDULE",
     lastUpdatedBy: "AIS Telemetry",
-    lastUpdatedAt: "2026-11-02 10:15",
-    updateReason: "Berthing on time at GTIL. Gate cut-off closed.",
+    lastUpdatedAt: "2026-12-01 10:15",
+    updateReason: "Berthing on time at GTIL. Gate cut-off active.",
     panvayaAisStatus: "AIS Position: Alongside Berthing GTIL · Ready for departure",
     containers: [
       {
@@ -217,15 +217,15 @@ const INITIAL_VESSEL_GROUPS = [
         shipper: "Jindal Global Logistics",
         consignee: "Gulf Trading DMCC Dubai",
         cfs: "ACTL CFS Faridabad",
-        trainOut: "2026-10-29",
-        portArrival: "2026-11-01",
-        reqEtd: "2026-11-03",
-        finalEtd: "2026-11-03",
+        trainOut: "2026-11-29",
+        portArrival: "2026-12-01",
+        reqEtd: "2026-12-04",
+        finalEtd: "2026-12-04",
         delayDays: 0,
-        eta: "2026-11-15",
+        eta: "2026-12-16",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 10:15", user: "AIS Telemetry", oldEtd: "2026-11-03", newEtd: "2026-11-03", note: "On schedule confirmation" }
+          { date: "2026-12-01 10:15", user: "AIS Telemetry", oldEtd: "2026-12-04", newEtd: "2026-12-04", note: "On schedule confirmation" }
         ]
       },
       {
@@ -235,15 +235,15 @@ const INITIAL_VESSEL_GROUPS = [
         shipper: "Jindal Global Logistics",
         consignee: "Gulf Trading DMCC Dubai",
         cfs: "ACTL CFS Faridabad",
-        trainOut: "2026-10-29",
-        portArrival: "2026-11-01",
-        reqEtd: "2026-11-03",
-        finalEtd: "2026-11-03",
+        trainOut: "2026-11-29",
+        portArrival: "2026-12-01",
+        reqEtd: "2026-12-04",
+        finalEtd: "2026-12-04",
         delayDays: 0,
-        eta: "2026-11-15",
+        eta: "2026-12-16",
         transhipment: "DIRECT",
         dateChangeHistory: [
-          { date: "2026-11-02 10:15", user: "AIS Telemetry", oldEtd: "2026-11-03", newEtd: "2026-11-03", note: "On schedule confirmation" }
+          { date: "2026-12-01 10:15", user: "AIS Telemetry", oldEtd: "2026-12-04", newEtd: "2026-12-04", note: "On schedule confirmation" }
         ]
       }
     ]
@@ -258,20 +258,20 @@ const INITIAL_VESSEL_GROUPS = [
     isPolChanged: false,
     pod: "TEMA (GHANA)",
     isPodChanged: false,
-    plannedEtd: "2026-11-04",
-    finalEtd: "2026-11-04",
+    plannedEtd: "2026-12-05",
+    finalEtd: "2026-12-05",
     isEtdChanged: false,
     delayDays: 0,
-    plannedEta: "2026-12-04",
-    finalEta: "2026-12-04",
+    plannedEta: "2027-01-04",
+    finalEta: "2027-01-04",
     isEtaChanged: false,
-    cutoffDate: "2026-11-04 18:00",
-    revisedCutoff: "2026-11-04 18:00",
+    cutoffDate: "2026-12-03 18:00",
+    revisedCutoff: "2026-12-03 18:00",
     isCutoffChanged: false,
     status: "ON_SCHEDULE",
     lastUpdatedBy: "AIS Telemetry",
-    lastUpdatedAt: "2026-11-02 14:30",
-    updateReason: "Planned vessel confirmed. Cut-off tomorrow 18:00.",
+    lastUpdatedAt: "2026-12-01 14:30",
+    updateReason: "Planned vessel confirmed. Cut-off active.",
     panvayaAisStatus: "AIS Position: Approaching Mumbai Pilot Station · Speed 11.8 kn",
     containers: [
       {
@@ -281,15 +281,15 @@ const INITIAL_VESSEL_GROUPS = [
         shipper: "Rathi Steel Industries Ltd",
         consignee: "Tema Steel Works Ghana",
         cfs: "Dadri CFS Hub",
-        trainOut: "2026-10-30",
-        portArrival: "2026-11-02",
-        reqEtd: "2026-11-04",
-        finalEtd: "2026-11-04",
+        trainOut: "2026-11-30",
+        portArrival: "2026-12-01",
+        reqEtd: "2026-12-05",
+        finalEtd: "2026-12-05",
         delayDays: 0,
-        eta: "2026-12-04",
+        eta: "2027-01-04",
         transhipment: "TEMA-GHANA",
         dateChangeHistory: [
-          { date: "2026-11-02 14:30", user: "AIS Telemetry", oldEtd: "2026-11-04", newEtd: "2026-11-04", note: "Planned vessel assigned on Page 26" }
+          { date: "2026-12-01 14:30", user: "AIS Telemetry", oldEtd: "2026-12-05", newEtd: "2026-12-05", note: "Planned vessel assigned on Page 26" }
         ]
       }
     ]
